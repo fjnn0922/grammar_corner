@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Corner｜英文文法小教室</title>
+<style>
+:root{
+  --paper:#fffdf8;--ink:#30343b;--muted:#737985;--line:#e8e5dc;
+  --blue:#dceaf5;--blue-deep:#416783;--pink:#f8e3e3;--pink-deep:#a45d65;
+  --green:#e3eee4;--green-deep:#52765a;--yellow:#f7efcf;--shadow:0 12px 32px rgba(48,52,59,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+header{padding:34px 22px 22px;text-align:center;background:linear-gradient(135deg,#f7e9e5,#edf3f5 60%,#f8f1dc);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:#737985;font-weight:800}
+h1{font-size:clamp(27px,5vw,42px);margin:5px 0 2px;letter-spacing:.02em}
+header p{margin:0;color:#666d78}
+.shell{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px;padding:7px;background:#f2f0ea;border:1px solid var(--line);border-radius:16px}
+.tab{border:0;background:transparent;color:#626976;padding:11px 16px;border-radius:11px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.tab[aria-selected="true"]{background:white;color:var(--ink);box-shadow:0 3px 10px #30343b12}
+.panel{display:none}.panel.active{display:block}
+.hero{background:#f2f6f8;border:1px solid #e1eaf0;border-radius:20px;padding:23px 25px;margin-bottom:18px}
+.kicker{font-size:12px;font-weight:850;letter-spacing:.12em;color:var(--blue-deep);text-transform:uppercase}
+h2{font-size:25px;margin:4px 0 7px}h3{font-size:18px;margin:0 0 8px}
+.lead{margin:0;color:#59616c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px 20px;box-shadow:var(--shadow)}
+.card.full{grid-column:1/-1}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:9px}
+.tag.no{background:var(--blue);color:var(--blue-deep)}.tag.yes{background:var(--pink);color:var(--pink-deep)}
+.example{font-size:17px;font-weight:750;margin:8px 0 5px;line-height:1.55}
+.translation{color:var(--muted);font-size:14px;margin:0 0 9px}
+.note{background:#faf8f1;border-left:3px solid #d9c98d;border-radius:8px;padding:10px 13px;font-size:14px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.compare>div{padding:13px;border-radius:12px;background:#f8f8f6}
+.compare strong{display:block;font-size:13px;margin-bottom:4px}
+.rule{font-weight:800;color:#364e61}
+.steps{counter-reset:step;list-style:none;padding:0;margin:8px 0 0}
+.steps li{counter-increment:step;position:relative;padding:0 0 12px 39px}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--blue-deep);font-weight:850;font-size:13px}
+.quiz-item{padding:15px 0;border-bottom:1px solid var(--line)}
+.quiz-item:last-child{border-bottom:0}
+.q{font-weight:750;margin-bottom:8px}
+.options{display:flex;gap:8px;flex-wrap:wrap}
+.options label{border:1px solid var(--line);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.options input{accent-color:#53758e;margin-right:5px}
+.feedback{font-size:13px;margin:7px 0 0;color:var(--muted);min-height:22px}
+.feedback.good{color:var(--green-deep);font-weight:750}.feedback.bad{color:var(--pink-deep);font-weight:750}
+button.action{border:0;background:#526f83;color:white;border-radius:11px;padding:10px 16px;font:inherit;font-weight:750;cursor:pointer;margin-top:12px}
+button.action:hover{filter:brightness(.96)}
+.tip{background:var(--green);border-radius:14px;padding:15px 17px;margin-top:15px}
+.tip strong{color:var(--green-deep)}
+.placeholder{border:1.5px dashed #d8d4c9;border-radius:17px;padding:30px;text-align:center;color:var(--muted);background:#fffefa}
+.placeholder .symbol{font-size:30px}
+footer{text-align:center;color:#9699a0;font-size:12px;margin-top:28px}
+@media(max-width:650px){.grid,.compare{grid-template-columns:1fr}.card.full{grid-column:auto}.hero{padding:19px}.tab{padding:9px 12px}.shell{padding:18px 13px 45px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">LEARN A LITTLE, EVERY DAY</div>
+  <h1>Grammar Corner</h1>
+  <p>把英文文法變簡單，一次學會一個小觀念。</p>
+</header>
+<main class="shell">
+  <nav class="tabs" role="tablist" aria-label="文法單元">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="which" data-target="which">01｜Which 與逗號</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="future" data-target="future">02｜新文法單元</button>
+  </nav>
+
+  <section class="panel active" id="which" role="tabpanel">
+    <div class="hero">
+      <div class="kicker">Relative clauses · 關係子句</div>
+      <h2>Which 前面什麼時候要加逗號？</h2>
+      <p class="lead">先別急著背規則！先想想：which 子句是在幫我們「辨認是哪一個」，還是只是在「補充更多資訊」？</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <span class="tag no">不加逗號</span>
+        <h3>必要資訊｜限定關係子句</h3>
+        <p class="example">The phone <u>which I bought yesterday</u> is broken.</p>
+        <p class="translation">我昨天買的那支手機壞掉了。</p>
+        <p>「which I bought yesterday」幫我們指出<strong>是哪一支手機</strong>。如果拿掉，讀者就不知道你指的是哪一支。</p>
+        <div class="note">重點：用來辨認名詞、縮小範圍 → <span class="rule">不加逗號</span></div>
+      </article>
+      <article class="card">
+        <span class="tag yes">要加逗號</span>
+        <h3>補充資訊｜非限定關係子句</h3>
+        <p class="example">My car, <u>which I bought last year</u>, is very expensive.</p>
+        <p class="translation">我的車很貴；它是我去年買的。</p>
+        <p>「My car」已經清楚指出是哪個東西，後面只是<strong>順便補充</strong>買車的時間。</p>
+        <div class="note">重點：額外補充、不是辨認所必需 → <span class="rule">要加逗號</span></div>
+      </article>
+      <article class="card full">
+        <h3>用同一個情境比較</h3>
+        <div class="compare">
+          <div>
+            <strong>不加逗號：我有很多朋友</strong>
+            <div class="example">My friend who lives in Japan is a teacher.</div>
+            我有好幾個朋友；住在日本的那位是老師。
+          </div>
+          <div>
+            <strong>加逗號：已經知道是哪位朋友</strong>
+            <div class="example">My best friend, who lives in Japan, is a teacher.</div>
+            我最好的朋友是老師，順帶一提，他住在日本。
+          </div>
+        </div>
+      </article>
+      <article class="card full">
+        <h3>三步驟判斷法</h3>
+        <ol class="steps">
+          <li>先找出 which 子句修飾的名詞。</li>
+          <li>問自己：「這段資訊是在告訴我是哪一個嗎？」</li>
+          <li>是 → 不加逗號；只是額外補充 → 加逗號。</li>
+        </ol>
+        <div class="tip"><strong>記憶口訣：</strong>「用來認人／認物，不加逗號；只是補充小情報，就加逗號。」</div>
+      </article>
+    </div>
+
+    <article class="card" style="margin-top:16px">
+      <div class="kicker">Quick practice</div>
+      <h2 style="font-size:22px">小練習：這句需要逗號嗎？</h2>
+      <p class="lead">選擇你認為正確的標點。完成後按「檢查答案」。</p>
+      <div id="quiz">
+        <div class="quiz-item" data-answer="no">
+          <div class="q">1. The bag ___ is on the chair belongs to Amy.</div>
+          <div class="options">
+            <label><input type="radio" name="q1" value="no"> 不加逗號</label>
+            <label><input type="radio" name="q1" value="yes"> 加逗號</label>
+          </div><p class="feedback"></p>
+        </div>
+        <div class="quiz-item" data-answer="yes">
+          <div class="q">2. My laptop ___ which I bought in 2024 ___ is still working well.</div>
+          <div class="options">
+            <label><input type="radio" name="q2" value="no"> 不加逗號</label>
+            <label><input type="radio" name="q2" value="yes"> 加逗號</label>
+          </div><p class="feedback"></p>
+        </div>
+        <div class="quiz-item" data-answer="no">
+          <div class="q">3. The movie ___ we watched last night was exciting.</div>
+          <div class="options">
+            <label><input type="radio" name="q3" value="no"> 不加逗號</label>
+            <label><input type="radio" name="q3" value="yes"> 加逗號</label>
+          </div><p class="feedback"></p>
+        </div>
+        <div class="quiz-item" data-answer="yes">
+          <div class="q">4. Mount Fuji ___ which is the highest mountain in Japan ___ is beautiful.</div>
+          <div class="options">
+            <label><input type="radio" name="q4" value="no"> 不加逗號</label>
+            <label><input type="radio" name="q4" value="yes"> 加逗號</label>
+          </div><p class="feedback"></p>
+        </div>
+      </div>
+      <button class="action" id="check">檢查答案</button>
+      <p id="score" aria-live="polite" style="font-weight:800;margin-bottom:0"></p>
+    </article>
+
+    <article class="card" style="margin-top:16px">
+      <h3>老師補充｜兩個容易忽略的地方</h3>
+      <ul style="padding-left:20px;margin-bottom:0">
+        <li>非限定關係子句通常不能用 <strong>that</strong> 代替 which。</li>
+        <li>逗號要成對使用：如果補充子句放在句子中間，前後都要有逗號；如果放在句尾，前面加一個逗號即可。</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="panel" id="future" role="tabpanel">
+    <div class="placeholder">
+      <div class="symbol">✦</div>
+      <h2 style="font-size:22px">下一個文法單元，準備中！</h2>
+      <p>這個分頁可以留給下一個要教的文法點。</p>
+      <p>之後只要複製第一個單元的版型，新增一個分頁按鈕和對應內容，就能把不同文法整理在同一個網站裡。</p>
+    </div>
+  </section>
+  <footer>Grammar Corner · One concept at a time ♡</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  tabs.forEach(t=>t.setAttribute('aria-selected',String(t===tab)));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab.dataset.target));
+}));
+document.getElementById('check').addEventListener('click',()=>{
+  const items=[...document.querySelectorAll('.quiz-item')];let score=0;let unanswered=0;
+  items.forEach((item,i)=>{
+    const selected=item.querySelector('input:checked');const feedback=item.querySelector('.feedback');
+    if(!selected){unanswered++;feedback.className='feedback bad';feedback.textContent='還沒作答喔！';return;}
+    if(selected.value===item.dataset.answer){score++;feedback.className='feedback good';feedback.textContent='答對了！判斷時要看 which 子句是不是必要資訊。';}
+    else{feedback.className='feedback bad';feedback.textContent='再想想：這段資訊是在辨認名詞，還是額外補充？';}
+  });
+  document.getElementById('score').textContent=unanswered?`目前答對 ${score}/${items.length} 題，還有 ${unanswered} 題未作答。`:`你答對 ${score}/${items.length} 題！${score===4?'太棒了，全部正確！':'看看解析，再試一次吧！'}`;
+});
+</script>
+</body>
+</html>
